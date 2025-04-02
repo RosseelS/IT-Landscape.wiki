@@ -18,7 +18,10 @@ Het voorlaatste voordeel is "Isolatie". Doordat elke container zicht in een geï
 Als vijfde en laatste voordeel is er "Efficiëntie". Containers zijn efficiënter en lichter doordat ze allemaal een onderliggende kernel delen. 
 
 ## Installatie-instructies
-Docker is niet moeilijk om te downloaden. Begin met naar de officiële website te gaan om [Docker te downloaden](https://www.docker.com/)
+Docker is niet moeilijk om te downloaden. Begin met naar de officiële website te gaan om [Docker te downloaden](https://www.docker.com/). Dan kom je normaal gezien op deze pagina uit.
+
+![image](https://github.com/user-attachments/assets/f25e5d9a-3ffb-474b-bb5a-07af242da62e)
+
 
 ## Basiscommando's
 
