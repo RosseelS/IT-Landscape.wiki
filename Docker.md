@@ -20,8 +20,23 @@ Als vijfde en laatste voordeel is er "Efficiëntie". Containers zijn efficiënte
 ## Installatie-instructies
 Docker is niet moeilijk om te downloaden. Begin met naar de officiële website te gaan om [Docker te downloaden](https://www.docker.com/). Dan kom je normaal gezien op deze pagina uit.
 
-![image](https://github.com/user-attachments/assets/f25e5d9a-3ffb-474b-bb5a-07af242da62e)
+![Schermafbeelding 2025-04-03 013508](https://github.com/user-attachments/assets/bcfa470d-5731-435c-81f1-932a632d19cd)
 
+Als je op de installatie pagina van Docker bent ga je de knop "Download Docker Desktop" zien staan. Als je hierover hovert met je muis ga je 5 opties zien om Docker te downloaden. De eerste 2 zijn voor Docker op Mac te downloaden, de volgende 2 zijn voor Windows en de laatste is voor Linux. Als je Linux gebruikt kies je natuurlijk voor Linux. Maar als je Mac of Windows gebruikt moet je kijken welke processor je gebruikt en dan voor de downloadoptie kiezen met jouw processor. Ik heb een AMD dus ik ga de demo verderdoen met deze keuze, maar het verschilt niet veel met de rest.
+
+![Schermafbeelding 2025-04-03 013823](https://github.com/user-attachments/assets/5fae4939-4ad8-4924-b798-dd0a220fd039)
+
+Daarna zou, als alles goed gaat, de installatie automatisch beginnen.
+![Schermafbeelding 2025-04-03 014046](https://github.com/user-attachments/assets/9527499b-259f-4751-8885-8edaf9eecfb2)
+
+Wanneer je hier dan op klikt gaat Docker beginnen met installeren. Dit kan even duren dus geen zorgen dit is normaal. Wanneer Docker dan geïnstalleerd is gaat het, bij mij toch op Windows, vragen om Windows opnieuw op te starten.
+![Schermafbeelding 2025-04-03 014333](https://github.com/user-attachments/assets/f490c8b6-d4a3-4d61-ae59-0bff32b331a9)
+
+Wanneer je dit gedaan hebt zou Docker geïnstalleerd moeten zijn.
+![Schermafbeelding 2025-04-03 015410](https://github.com/user-attachments/assets/99c17c17-db37-482b-b3d9-54a46cf606e2)
+
+Dan wanneer je Docker Desktop opent, en alles is goed verlopen, zou het er zo moeten uitzien.
+![image](https://github.com/user-attachments/assets/b43df0ea-4968-4cad-a0bf-ccb3cef78e5c)
 
 ## Basiscommando's
 
