@@ -27,15 +27,19 @@ Als je op de installatie pagina van Docker bent ga je de knop "Download Docker D
 ![Schermafbeelding 2025-04-03 013823](https://github.com/user-attachments/assets/5fae4939-4ad8-4924-b798-dd0a220fd039)
 
 Daarna zou, als alles goed gaat, de installatie automatisch beginnen.
+
 ![Schermafbeelding 2025-04-03 014046](https://github.com/user-attachments/assets/9527499b-259f-4751-8885-8edaf9eecfb2)
 
 Wanneer je hier dan op klikt gaat Docker beginnen met installeren. Dit kan even duren dus geen zorgen dit is normaal. Wanneer Docker dan geïnstalleerd is gaat het, bij mij toch op Windows, vragen om Windows opnieuw op te starten.
+
 ![Schermafbeelding 2025-04-03 014333](https://github.com/user-attachments/assets/f490c8b6-d4a3-4d61-ae59-0bff32b331a9)
 
 Wanneer je dit gedaan hebt zou Docker geïnstalleerd moeten zijn.
+
 ![Schermafbeelding 2025-04-03 015410](https://github.com/user-attachments/assets/99c17c17-db37-482b-b3d9-54a46cf606e2)
 
 Dan wanneer je Docker Desktop opent, en alles is goed verlopen, zou het er zo moeten uitzien.
+
 ![image](https://github.com/user-attachments/assets/b43df0ea-4968-4cad-a0bf-ccb3cef78e5c)
 
 ## Basiscommando's
