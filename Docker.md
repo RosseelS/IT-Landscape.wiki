@@ -44,7 +44,7 @@ Dan wanneer je Docker Desktop opent, en alles is goed verlopen, zou het er zo mo
 
 ## Basiscommando's & Docker 101
 
-Wanneer Docker succesvol is geïnstalleerd is het aangeraden om Docker 101 te volgen. Dit is handig zodat je Docker leert gebruiken en de basiscommandos leert kennen. Ga naar de [Docker 101 tutorial website] om aan de tutorial te beginnen(https://www.docker.com/101-tutorial/).
+Wanneer Docker succesvol is geïnstalleerd is het aangeraden om Docker 101 te volgen. Dit is handig zodat je Docker leert gebruiken en de basiscommando's leert kennen. Ga naar de [Docker 101 tutorial website] om aan de tutorial te beginnen(https://www.docker.com/101-tutorial/). Ik ga met jullie deze tutorial overlopen.
 
 Wanneer je de pagina opent vraagt de website of je wilt beginnen om Docker te downloaden. Dit mag je natuurlijk overslaan omdat we dit juist gedaan hebben. Scrol naar onder om met de tutorial te beginnen. Er staat dan of je de tutorial wil doen via "Docker Desktop" of met "Play with Docker". Wij hebben net Docker Desktop geïnstalleerd dus gaan hier mee verdergaan. 
 
@@ -57,11 +57,41 @@ Voordat we echt met de tutorial kunnen beginnen moeten we nog een paar stappen v
 docker run -dp 80:80 docker/getting-started
 ```
 
+Ga naar de [Docker Cheat Sheet]() om te kijken wat dit commando, en andere commando's, betekenen.
+
 ![image](https://github.com/user-attachments/assets/d00fd455-63ec-4c83-bc7a-9b85748deedb)
 
 3. Open je browser en ga naar je [localhost](http://localhost). Als je geen errors hebt gekregen zou je dit moeten zien:
 
 ![image](https://github.com/user-attachments/assets/329a168f-40d5-4c92-ba59-a044a6a1bea7)
+
+Zoals je hebt gezien is er nu in de Docker Desktop een container aangemaakt. De "Name" van deze container is altijd random en bestaat altijd uit twee delen. Dan krijgt de container ook nog een random "Container ID". Deze kan gebruikt worden voor verschillende redenen. Bijvoorbeeld om informatie op te vragen, of de container te beheren, ... Dan staat er ook nog de image dit gebruikt is om de container aan te maken. In ons geval is dit "docker/getting-started". Dit is ook hetzelfde als we in het commando dat we hebben gebruikt om deze container aan te maken. Dan als laatste nuttige info staat er nog het port waar de container op runt. Deze wordt ook aangegeven in het commando.
+
+![image](https://github.com/user-attachments/assets/37d5e493-31b4-44a9-a7db-dc6b17f6934d)
+
+We hebben nu alles opgestart om er echt aan te beginnen. Ga naar het tweede deel van de tutorial "Our Application". Hier gaan we leren hoe we een container moeten maken en hoe je een dockerfile aanmaakt. We gaan ook leren hoe we een container en een app kunnen opstarten.
+
+Om de applicatie te krijgen moet je een [ZIP-bestand](http://localhost/assets/app.zip) downloaden. Pak daarna het ZIP-bestand uit en open het in Visual Studio Code. Het zou er in Visual Studio Code ongeveer zo moeten uitzien:
+
+![image](https://github.com/user-attachments/assets/5dba42aa-b130-4c77-8592-c58fc4566a56)
+
+We gaan beginnen met een Dockerfile aan te maken. Deze gaat gebruikt worden om container images te maken. Belangrijk is dat de Dockerfile in hetzelfde folder (normaal gezien root) als de ```package.json``` file en dat het geen extensie heeft.
+
+![image](https://github.com/user-attachments/assets/2149508e-6905-4f89-aac1-b0ac6fc4fb1b)
+
+In het Dockerfile bestand zet de volgende code:
+```Dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY . .
+RUN yarn install --production
+CMD ["node", "src/index.js"]
+```
+
+Open daarna, in Visual Studio Code zelf niet in Docker Desktop, een terminal. Zorg ervoor dat de terminal zich in de root bevindt. Gebruik wanneer je je in de juiste directory bevindt het volgende Docker commando (alle commando's en wat ze doen staan in de cheat sheet):
+```terminal
+docker build -t getting-started .
+```
 
 
 ## Dockerfile
