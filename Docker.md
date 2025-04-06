@@ -42,7 +42,27 @@ Dan wanneer je Docker Desktop opent, en alles is goed verlopen, zou het er zo mo
 
 ![image](https://github.com/user-attachments/assets/b43df0ea-4968-4cad-a0bf-ccb3cef78e5c)
 
-## Basiscommando's
+## Basiscommando's & Docker 101
+
+Wanneer Docker succesvol is geïnstalleerd is het aangeraden om Docker 101 te volgen. Dit is handig zodat je Docker leert gebruiken en de basiscommandos leert kennen. Ga naar de [Docker 101 tutorial website] om aan de tutorial te beginnen(https://www.docker.com/101-tutorial/).
+
+Wanneer je de pagina opent vraagt de website of je wilt beginnen om Docker te downloaden. Dit mag je natuurlijk overslaan omdat we dit juist gedaan hebben. Scrol naar onder om met de tutorial te beginnen. Er staat dan of je de tutorial wil doen via "Docker Desktop" of met "Play with Docker". Wij hebben net Docker Desktop geïnstalleerd dus gaan hier mee verdergaan. 
+
+![image](https://github.com/user-attachments/assets/14332ffc-6345-4dff-8fe7-1855e08b208d)
+
+Voordat we echt met de tutorial kunnen beginnen moeten we nog een paar stappen volgend zoals op de website staat weergegeven. 
+1. Begin met Docker Desktop te openen
+2. Open je terminal in Docker Desktop en type het commando (je kan de terminal rechts onderaan vinden)
+```terminal
+docker run -dp 80:80 docker/getting-started
+```
+
+![image](https://github.com/user-attachments/assets/d00fd455-63ec-4c83-bc7a-9b85748deedb)
+
+3. Open je browser en ga naar je [localhost](http://localhost). Als je geen errors hebt gekregen zou je dit moeten zien:
+
+![image](https://github.com/user-attachments/assets/329a168f-40d5-4c92-ba59-a044a6a1bea7)
+
 
 ## Dockerfile
 
