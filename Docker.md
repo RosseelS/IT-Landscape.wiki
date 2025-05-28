@@ -93,6 +93,86 @@ Open daarna, in Visual Studio Code zelf niet in Docker Desktop, een terminal. Zo
 docker build -t getting-started .
 ```
 
+Om de docker image te openen moet je het volgende commando gebruiken:
+```terminal
+docker run -dp 3000:3000 getting-started
+```
+
+Als je geen errors ziet in de terminal en je naar de volgende [link](http://localhost:3000/) bevind zou je de TODO app moeten zien.
+![image](https://github.com/user-attachments/assets/0580b63b-cdfc-4663-b3b3-4ce558590826)
+
+Om te controleren of echt alles werkt kan je proberen om een paar activiteiten aan de TODO lijst toe te voegen.
+![image](https://github.com/user-attachments/assets/6ff2be72-1cd0-4524-81a2-b611db63dca3)
+
+Door het vorige commando uitgevoerd te hebben ga je in je Docker Desktop ook een tweede container zien. Dit komt door de -d tag uit het commando. Bekijk het [Docker Cheat Sheet]() om te kijken waarom dit gebeurt. 
+
+Wanneer alles correct werkt kan je naar het volgende deel van de tutorial gaan genaamd "Updating our App". Hier wordt gevraagd om iets aan de code aan te passen. Wanneer er nog geen TODO items zijn staat er de boodschap "No items yet! Add one above!", en men wilt da dit wordt veranderd naar "You have no todo items yet! Add one above!". Dit ga je in de code zelf moeten aanpassen.
+
+Ga naar ```src/static/js/app.js``` en verander dit stuk code naar:
+```html
+<p className="text-center">You have no todo items yet! Add one above</p>
+```
+
+Omdat we iets hebben aangepast in de code gaan we nu ook de Docker Image moeten updaten. Dit kan je opnieuw doen met het commando dat we daarjuist ook al gebruikt hebben om een Docker Image aan te maken:
+```terminal
+docker build -t getting-started .
+```
+
+Herstart de applicatie opnieuw om de veranderingen te zien in de browers door het volgende commando uit te voeren:
+```terminal
+docker run -dp 3000:3000 getting-started
+```
+
+Deze keer moet je normaal gezien een error tegenkomen in de terminal, deze krijgen we te zien omdat we onze vorige container nog niet hebben afgesloten.
+![image](https://github.com/user-attachments/assets/663b989a-1ded-4ee7-a363-b226ebe902bc)
+
+Door dit probleem op te lossen moeten we onze vorige Docker Container verwijderen. Dit gaan we in een paar stappen moeten doen.
+De eerste stap is om de container te stoppen door middel van het volgend commando:
+``terminal
+docker stop [container-id]
+```
+
+Om het container-id te verkrijgen moet je eerst volgend commando uitvoeren:
+```terminal
+docker ps
+```
+
+Zoals je ziet zouden er twee containers moeten staan, gebruik degene met PORTS 0.0.0.0:3000->3000/tcp.
+![image](https://github.com/user-attachments/assets/373002da-0519-4fab-8f4e-13744be6490f)
+
+Voer nu 
+```terminal
+docker stop 95674dfd7872
+``` 
+uit met het bijhorende container-id, LET OP dit verschilt bij iedereen dus gebruik je eigen ID.
+
+Wanneer je nu terug
+```terminal
+docker ps
+```
+uitvoert zal je normaal gezien nog maar 1 draaiende container zien staan, als dit zo is loopt alles goed. Nu kan de de gesloten container verwijderen met het commando:
+```terminal
+docker rm 95674dfd7872
+```
+gebruik terug de ID uit vorige commando's, LET OP dit verschilt bij iedereen dus gebruik je eigen ID.
+
+In het vervolg kan je het commando
+```terminal
+docker rm -f [container-id]
+```
+gebruiken, dit stopt en verwijderd een container in eenzelfde commando. Je kan natuurlijk ook Docker Desktop gebruiken om een container te stoppen en/of verwijderen
+![image](https://github.com/user-attachments/assets/f0f2674d-a00d-4d1d-a7d7-dfef1554793b)
+
+Nu kunnen we
+```terminal
+docker run -dp 3000:3000 getting-started
+```
+nog eens proberen. Refresh ook je browser om te kijken of je aanpassingen zijn gebeurt. 
+![image](https://github.com/user-attachments/assets/d4effc13-345a-410d-bdfb-d1a0d8e904d9)
+
+Proficiat, onze app is klaar voor nu, laten we hem delen met anderen zodat zei onze code ook kunnen gebruiken voor eigen gebruik.
+
+
 
 ## Dockerfile
 
