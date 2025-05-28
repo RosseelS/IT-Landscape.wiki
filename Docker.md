@@ -220,5 +220,23 @@ Wanneer de Image is gepulled en opgestard ga je klik je op de blauwe knop waar "
 Tot hier loopt mijn deel van de Docker 101, je kan zeker nog in je eentje verdergaan.
 
 ## Dockerfile
+Nu nog een beetje meer informatie over een Dockerfile. Een Dockerfile is wat we al eerste in onze code hebben toegevoegd.
+
+In het kort is een Dockerfile een tekstbestand waarin instructies staan voor het bouwen van een Docker Image. Het bevat alle stappen die nodig zijn om een omgeving te configureren, applicatie te bouwen en de image die nodig is om de applicatie uit te voeren in een container.
+
+Hier kijken we eens naar de Dockerfile dat we hebben gebruikt in de Docker 101 voor de TODO app.
+```Dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY . .
+RUN yarn install --production
+CMD ["node", "src/index.js"]
+```
+
+- FROM node:18-alpine: de image die gemaakt wordt gebruikt de officiële Node.js versie 18, gebaseerd op Alpine Linux. Alpine Linux is een beveiliging gerichte Linux applicatie die bekend staat om zijn kleine formaat.
+- WORKDIR /app: dit wil zeggen dat alle commando's zich binnen deze container moeten bevinden en moeten worden uitgevoerd in deze map
+-- 
+
+
 
 ## Docker compose
