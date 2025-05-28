@@ -44,7 +44,7 @@ Dan wanneer je Docker Desktop opent, en alles is goed verlopen, zou het er zo mo
 
 ## Basiscommando's & Docker 101
 
-Wanneer Docker succesvol is geïnstalleerd is het aangeraden om Docker 101 te volgen. Dit is handig zodat je Docker leert gebruiken en de basiscommando's leert kennen. Ga naar de [Docker 101 tutorial website] om aan de tutorial te beginnen(https://www.docker.com/101-tutorial/). Ik ga met jullie deze tutorial overlopen.
+Wanneer Docker succesvol is geïnstalleerd is het aangeraden om Docker 101 te volgen. Dit is handig zodat je Docker leert gebruiken en de basiscommando's leert kennen. Ga naar de [Docker 101 tutorial website] om aan de tutorial te beginnen(https://www.docker.com/101-tutorial/). Ik ga met jullie deze tutorial overlopen tot en met het thema "Sharing our App".
 
 Wanneer je de pagina opent vraagt de website of je wilt beginnen om Docker te downloaden. Dit mag je natuurlijk overslaan omdat we dit juist gedaan hebben. Scrol naar onder om met de tutorial te beginnen. Er staat dan of je de tutorial wil doen via "Docker Desktop" of met "Play with Docker". Wij hebben net Docker Desktop geïnstalleerd dus gaan hier mee verdergaan. 
 
@@ -171,8 +171,53 @@ nog eens proberen. Refresh ook je browser om te kijken of je aanpassingen zijn g
 ![image](https://github.com/user-attachments/assets/d4effc13-345a-410d-bdfb-d1a0d8e904d9)
 
 Proficiat, onze app is klaar voor nu, laten we hem delen met anderen zodat zei onze code ook kunnen gebruiken voor eigen gebruik.
+Maar voordat we onze Image kunnen delen met de rest van de wereld moeten we nog een repository op [Docker Hub](https://hub.docker.com/) aanmaken. Je kan normaal gezien gewoon aanmelden met de gegevens die je hebt gebruikt voor Docker Desktop.
 
+Wanneer je bent ingelogd zou je dit scherm moeten zien.
+![image](https://github.com/user-attachments/assets/f319c38f-d9d3-40fc-9e18-504151141952)
 
+Om een repo aan te maken moet je op de "Create a Repository" knop drukken.
+![image](https://github.com/user-attachments/assets/0af564b8-3843-4e99-9cd9-7d3e065de6ec)
+
+Geeft de repo de naam "getting-started" en als je wil kan je een kleine beschrijving invullen, maar dat is niet verplicht. Zorg er ook voor dat je repo op "Public" staat, anders ga alleen jijzelf deze repo kunnen zien.
+![image](https://github.com/user-attachments/assets/aea2e892-4a0d-406e-8820-ed3f6f7efbf2)
+
+Aan de rechterkant van je scherm in Docker Repository staat volgend commando
+```terminal
+docker push docker/getting-started
+```
+Je kan dit al eens uitproberen maar dit gaat nog niet werken. Je gaat eerst moeten inloggen in VSCode op je Docker Repo. Je kan dit ook doen via Docker Desktop, maar in deze tutorial gaan we het via commando's doen. 
+```terminal
+docker login -u YOUR-USER-NAME
+```
+
+Voer daarna het commando
+```terminal
+docker tag getting-started YOUR-USER-NAME/getting-started
+```
+uit om je Docker Image een tag te geven
+
+Daarna kan je het push commando nog eens uitvoeren.
+```terminal
+docker push YOUR-USER-NAME/getting-started
+```
+
+Wanneer je dan teruggaat naar je Docker Repository zou je de Image moeten zien.
+![image](https://github.com/user-attachments/assets/db79d835-161f-42af-a16c-434cec9d65ec)
+
+Je kan ook zelf checken of andere mensen je code kunnen gebruiken. Ga naar [Play with Docker](https://labs.play-with-docker.com/). Log vervolgens in met je Docker Hub account. Wanneer je dit hebt gedaan klik dan op "+ ADD NEW INSTANCE". 
+![image](https://github.com/user-attachments/assets/3a856d8e-10f7-43aa-99d8-a6180bc88185)
+
+Voer in de console het volgende commando uit:
+```terminal
+docker run -dp 3000:3000 YOUR-USER-NAME/getting-started
+```
+Wanneer de Image is gepulled en opgestard ga je klik je op de blauwe knop waar "3000" staat. Hier zou je dan normaal gezien de TODO app kunnen gebruiken.
+![image](https://github.com/user-attachments/assets/f1d7fe0d-d1ce-4267-b5fc-15fecec7fcc4)
+
+![image](https://github.com/user-attachments/assets/3195ed69-1790-4fac-a56e-4237173e7c61)
+
+Tot hier loopt mijn deel van de Docker 101, je kan zeker nog in je eentje verdergaan.
 
 ## Dockerfile
 
