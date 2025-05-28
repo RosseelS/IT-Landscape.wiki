@@ -11,3 +11,16 @@ docker build -t getting-started .
 - -t: sets a tag for the image
 - getting-started: name or tag that you assign to the image
 - .: this means to use the current directory as build context, Docker will look for Dockerfile in this directory
+
+docker run -dp 3000:3000 getting-started
+- docker run: dit start de container op
+- -d: Dit staat voor "detached mode". Hierdoor wordt de container gestart zonder dat u terminal wordt bezet, u kunt dus nog andere commandos uitvoeren terwijl uw container aan het draaien is
+- -p 80:80: Dit is de "poortmapping". Hierdoor draait de container op het port 3000
+- getting-started: de naam of de tag van de Docker Image
+
+docker stop [container-id]
+- docker stop: stopt met het draaien van een commando
+- [container-id]: ID of naam van de container die je wilt laten stoppen met draaien
+
+docker ps
+- docker ps: geeft een lijst van alle draaiende containers met hun naam, ID, ...
