@@ -24,3 +24,21 @@ docker stop [container-id]
 
 docker ps
 - docker ps: geeft een lijst van alle draaiende containers met hun naam, ID, ...
+
+docker rm -f [container-id]
+- docker rm: verwijdert een bestaande container
+- -f: "forced" het stoppen van de container als deze nog aan het draaien is
+- [container-id]: ID of naam van de container die je wilt laten stoppen met draaien
+
+docker login -u YOUR-USER-NAME
+- docker login: hiermee kan je inloggen op Docker Hub via een command line
+- -u YOUR-USER-NAME: de gebruikersnaam waarmee je wil inloggen (hierna zal er nog om je passwoord gevraagd worden)
+
+docker tag getting-started YOUR-USER-NAME/getting-started
+- docker tag: geef een image een naam/alias
+- getting-started: de naam of de tag van de Docker Image
+- YOUR-USER-NAME/getting-started: nieuwe naam voor de image in dat formaat
+
+docker push YOUR-USER-NAME/getting-started
+- docker push: upload docker image naar Docker Hub
+- YOUR-USER-NAME/getting-started: naam van de image
