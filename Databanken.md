@@ -112,3 +112,19 @@ Om een volume toe te voegen moeten we maar iets klein toevoegen aan het vorige c
 ```terminal
 docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 -v mongodemo:/data/db mongo:7.0
 ```
+
+In je Docker Desktop zou je nu ook deze container moeten zien staan (de ID verschilt bij iedereen)
+![image](https://github.com/user-attachments/assets/880c5542-ad01-4d46-be16-9ef29216ce61)
+
+En bij volumes, in Docker Desktop, zou je het aangemaakte volume moeten kunnen zien
+![image](https://github.com/user-attachments/assets/68f192dc-4a2e-489c-b06f-cc2f70e0fc4b)
+
+### Connecteer met MongoDB
+Begin met VSCode te openen en naar het extensies tab te gaan en zoek voor de extensie "MongoDB for VS Code" en installeer deze. 
+![image](https://github.com/user-attachments/assets/bb9a3196-d2cb-427e-aff5-b62e29c89925)
+Wanneer je deze hebt geïnstalleerd zou je een nieuw icoon aan de linkerkant van je scherm moeten zien met het logo van MongoDB, klik deze aan. 
+![image](https://github.com/user-attachments/assets/620bb45d-ce6e-40d0-88f0-f03a9b819132)
+Klik dan op "Add Connection"
+![image](https://github.com/user-attachments/assets/c2663d0e-b8d1-4159-92b7-800ef69a2d18)
+Normaal gezien zou er nu een nieuw venster moeten openen om een nieuwe connectie toe te voegen.
+
