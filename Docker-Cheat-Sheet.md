@@ -43,11 +43,12 @@ docker push YOUR-USER-NAME/getting-started
 - docker push: upload docker image naar Docker Hub
 - YOUR-USER-NAME/getting-started: naam van de image
 
-docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 mongo:7.0
+docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 -v mongodemo:/data/db mongo:7.0
 - docker run: dit start de container op
 - -d: Dit staat voor "detached mode". Hierdoor wordt de container gestart zonder dat u terminal wordt bezet, u kunt dus nog andere commandos uitvoeren terwijl uw container aan het draaien is
 - --name mongo-demo: geef de container de naam "mongo-demo"
 - MONGO_INITDB_ROOT_USERNAME=mongoadmin: stel de variable voor de root gebruikersnaam in met mongoadmin
 - MONGO_INITDB_ROOT_PASSWORD=mongoadmin: stel het wachtwoord voor de root in met mongoadmin
 - -p 27017:27017: Dit is de "poortmapping". Hierdoor draait de container op het port 27017
+-v mongodemo:/data/db: maakt een volume genaamd mongodemo dat word opgeslagen in /data/db
 - mongo:7.0: Geeft aan welke Docker Image er moet gepulled worden
