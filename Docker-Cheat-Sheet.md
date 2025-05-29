@@ -15,7 +15,7 @@ docker build -t getting-started .
 docker run -dp 3000:3000 getting-started
 - docker run: dit start de container op
 - -d: Dit staat voor "detached mode". Hierdoor wordt de container gestart zonder dat u terminal wordt bezet, u kunt dus nog andere commandos uitvoeren terwijl uw container aan het draaien is
-- -p 80:80: Dit is de "poortmapping". Hierdoor draait de container op het port 3000
+- -p 80:80: Dit is de "poortmapping". Hierdoor draait de container op het port 8080
 - getting-started: de naam of de tag van de Docker Image
 
 docker stop [container-id]
@@ -42,3 +42,12 @@ docker tag getting-started YOUR-USER-NAME/getting-started
 docker push YOUR-USER-NAME/getting-started
 - docker push: upload docker image naar Docker Hub
 - YOUR-USER-NAME/getting-started: naam van de image
+
+docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 mongo:7.0
+- docker run: dit start de container op
+- -d: Dit staat voor "detached mode". Hierdoor wordt de container gestart zonder dat u terminal wordt bezet, u kunt dus nog andere commandos uitvoeren terwijl uw container aan het draaien is
+- --name mongo-demo: geef de container de naam "mongo-demo"
+- MONGO_INITDB_ROOT_USERNAME=mongoadmin: stel de variable voor de root gebruikersnaam in met mongoadmin
+- MONGO_INITDB_ROOT_PASSWORD=mongoadmin: stel het wachtwoord voor de root in met mongoadmin
+- -p 27017:27017: Dit is de "poortmapping". Hierdoor draait de container op het port 27017
+- mongo:7.0: Geeft aan welke Docker Image er moet gepulled worden
