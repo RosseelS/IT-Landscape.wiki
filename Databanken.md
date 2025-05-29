@@ -97,3 +97,18 @@ Gebruik dan volgend commando, in het Docker Cheat Sheet kan je zien wat alles in
 ```terminal
 docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 mongo:7.0
 ```
+Om te kijken of je container aan het runnen is kan je volgend commando gebruiken:
+```terminal
+docker ps
+```
+
+Als je dit ziet staan is alles tot nu toe aan het werken
+![image](https://github.com/user-attachments/assets/1e96fe6c-11b2-48ff-a633-369960ef8c9d)
+
+### Volume
+Als alles goed gaat en de container aan het runnen is kun je connecteren en de database gebruiken, maar voordat we verder gaan gaan we eerst nog "volumes" toevoegen aan de container. Als we geen volume zouden toevoegen en de container zouden afsluiten of verwijderen, zou alle data verloren geraken, wat we absoluut niet willen.
+
+Om een volume toe te voegen moeten we maar iets klein toevoegen aan het vorige commando
+```terminal
+docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 -v mongodemo:/data/db mongo:7.0
+```
