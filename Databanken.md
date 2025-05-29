@@ -88,3 +88,12 @@ MongoDB slaat gegevens op in BSON (Binary JSON), wat zeer snel om te zetten is n
 
 ## Installatie
 Nu dat we weten wat dat een NoSQL database en mongoDB zijn, gaan we eens kijken hoe we mongoDB kan beheren door middel van een Docker Container.
+
+### Docker Run
+Laten we beginnen met kijken hoe we een mongdoDB kunnen starten met Docker Run. Begin met een terminal te openen in een directory naar keuze. 
+![image](https://github.com/user-attachments/assets/d972ad63-dacf-48a9-8586-2d4b60f08b4b)
+
+Gebruik dan volgend commando, in het Docker Cheat Sheet kan je zien wat alles in dit commando doet en betekent:
+```terminal
+docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONGO_INITDB_ROOT_PASSWORD=mongoadmin -p 27017:27017 mongo:7.0
+```
