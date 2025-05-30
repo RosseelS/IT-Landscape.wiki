@@ -140,4 +140,21 @@ Deze stap maakt de Docker Image aan met een tag. Verander bij ```images``` de ``
 
 Hier wordt je Docker Image gepusht naar je Docker Hub repository. Als deze nog niet bestaat wordt deze automatisch aangemaakt.
 
+### Code
 
+Nu kan je een aanpassing maken in je code. Als je met mijn project volgt kan je in de ```index.js``` een nieuw GET request toevoegen.
+```js
+app.get("test", function (req, res) {
+  res.send('{"response": "Great!, The test works!" }');
+});
+```
+
+Wanneer je dit dan commit en push naar je GitHub repository zou je in de actions tab in GitHub een nieuwe workflow moeten zien verschijnen.
+
+![image](https://github.com/user-attachments/assets/f9ef0a9d-9f54-4454-9fdc-3ebbe9d6e46e)
+
+Wanneer het vinkje groen ziet kan je eens naar je Docker Hub gaan en kijken of de image hier ook is toegevoegd.
+
+![image](https://github.com/user-attachments/assets/2ba03cd4-4483-4dcb-ba67-f0d823072574)
+
+**Nu dat je weet hoe wat een CI/CD pipeline is en hoe je er een kan toevoegen door middel van GitHub Actions**
