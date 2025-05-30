@@ -194,4 +194,4 @@ Dan zou er een popup moeten verschijnen, klik gewoon op ja, en dan zou je aan de
 
 ![image](https://github.com/user-attachments/assets/a0133fba-83c9-4b9a-97ee-475b8f9d53ac)
 
-
+<strong>Tot hier loopt de tutorial om een mongoDB database te runnen en beheren met behulp van Docker</strong>
