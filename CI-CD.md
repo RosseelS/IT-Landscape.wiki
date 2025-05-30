@@ -50,7 +50,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38
         with:
-          images: sennerosseel/testjodejsapp
+          images: sennerosseel/testjodejsapp 
       
       - name: Build and push Docker image
         uses: docker/build-push-action@ad44023a93711e3deb337508980b4b5e9bcdc5dc
@@ -68,6 +68,7 @@ In het kort betekent deze code "wanneer er een push gebeurt naar de ```main``` b
 - name: Check out the repo
         uses: actions/checkout@v3
 ``
+
 Deze step haal de code uit de GitHub repository zodat het gebruikt kan worden
 
 2. Step: Log in to Docker Hub`
@@ -78,6 +79,7 @@ Deze step haal de code uit de GitHub repository zodat het gebruikt kan worden
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 ```
+
 Hier gaat er ingelogd worden op Docker Hub. De ```USERNAME``` en ```PASSWORD``` moeten wel eerst nog aangemaakt worden. Ga in je eigen GitHub repository naar je settings.
 
 ![image](https://github.com/user-attachments/assets/7b5bb035-25a5-429e-af9a-1c4ff08614e3)
@@ -102,9 +104,40 @@ We gaan in plaats van je wachtwoord te gebruiken een persoonlijk token aanmaken.
 
 Wanneer je op ```Generate new token``` klikt zou je deze pagina moeten zien om een nieuw token toe te voegen.
 
-![image](https://github.com/user-attachments/assets/5a570e30-a410-46a3-a729-b1098e3a4103)
+![image](https://github.com/user-attachments/assets/ec990687-02de-47a1-b50d-dbf7b5e7b3c0)
 
-Kies dan al deze waarden.
+Kies dan voor deze waarden.
 
-![image](https://github.com/user-attachments/assets/5754ccfd-00bd-4bce-a01f-d0656089976c)
+![image](https://github.com/user-attachments/assets/cc9c4b3e-f5ca-4b6e-9840-8127f6377473)
+
+Kopieer direct je nieuwe access token, je kan deze niet opnieuw zien. Wanneer je deze bent vergeten ga je een nieuwe token moeten maken.
+
+![image](https://github.com/user-attachments/assets/8e3c7b8b-180e-4f3f-88ce-59817e5f3828)
+
+Ga dan terug naar je GitHub Secrets en voer deze token in bij je ```DOCKER_PASSWORD```.
+
+3. Step: Extract metadata (tags, labels) for Docker
+```yml
+- name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@98669ae865ea3cffbcbaa878cf57c20bbf1c6c38
+        with:
+          images: sennerosseel/testjodejsapp 
+```
+
+Deze stap maakt de Docker Image aan met een tag. Verander bij ```images``` de ```sennerosseel``` naar je eigen Docker username.
+
+4. Step: 
+```yml
+- name: Build and push Docker image
+        uses: docker/build-push-action@ad44023a93711e3deb337508980b4b5e9bcdc5dc
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+```
+
+Hier wordt je Docker Image gepusht naar je Docker Hub repository. Als deze nog niet bestaat wordt deze automatisch aangemaakt.
+
 
