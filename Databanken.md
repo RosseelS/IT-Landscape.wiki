@@ -195,4 +195,4 @@ Er zou een pop-up moeten verschijnen. Klik op "Ja" en aan de rechterkant zou je 
 
 ![image](https://github.com/user-attachments/assets/a0133fba-83c9-4b9a-97ee-475b8f9d53ac)
 
-**Tot hier loopt de tutorial om een MongoDB-database te draaien en te beheren met behulp van Docker.**
+**Tot hier loopt de tutorial om een mongoDB database te runnen en beheren met behulp van Docker**
