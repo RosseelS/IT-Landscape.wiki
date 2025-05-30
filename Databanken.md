@@ -91,6 +91,7 @@ Nu dat we weten wat dat een NoSQL database en mongoDB zijn, gaan we eens kijken 
 
 ### Docker Run
 Laten we beginnen met kijken hoe we een mongdoDB kunnen starten met Docker Run. Begin met een terminal te openen in een directory naar keuze. 
+
 ![image](https://github.com/user-attachments/assets/d972ad63-dacf-48a9-8586-2d4b60f08b4b)
 
 Gebruik dan volgend commando, in het Docker Cheat Sheet kan je zien wat alles in dit commando doet en betekent:
@@ -103,6 +104,7 @@ docker ps
 ```
 
 Als je dit ziet staan is alles tot nu toe aan het werken
+
 ![image](https://github.com/user-attachments/assets/1e96fe6c-11b2-48ff-a633-369960ef8c9d)
 
 ### Volume
@@ -114,17 +116,82 @@ docker run -d --name mongo-demo -e MONGO_INITDB_ROOT_USERNAME=mongoadmin -e MONG
 ```
 
 In je Docker Desktop zou je nu ook deze container moeten zien staan (de ID verschilt bij iedereen)
+
 ![image](https://github.com/user-attachments/assets/880c5542-ad01-4d46-be16-9ef29216ce61)
 
 En bij volumes, in Docker Desktop, zou je het aangemaakte volume moeten kunnen zien
+
 ![image](https://github.com/user-attachments/assets/68f192dc-4a2e-489c-b06f-cc2f70e0fc4b)
 
 ### Connecteer met MongoDB
 Begin met VSCode te openen en naar het extensies tab te gaan en zoek voor de extensie "MongoDB for VS Code" en installeer deze. 
+
 ![image](https://github.com/user-attachments/assets/bb9a3196-d2cb-427e-aff5-b62e29c89925)
+
 Wanneer je deze hebt geïnstalleerd zou je een nieuw icoon aan de linkerkant van je scherm moeten zien met het logo van MongoDB, klik deze aan. 
+
 ![image](https://github.com/user-attachments/assets/620bb45d-ce6e-40d0-88f0-f03a9b819132)
+
 Klik dan op "Add Connection"
+
 ![image](https://github.com/user-attachments/assets/c2663d0e-b8d1-4159-92b7-800ef69a2d18)
-Normaal gezien zou er nu een nieuw venster moeten openen om een nieuwe connectie toe te voegen.
+
+Normaal gezien zou er nu een nieuw venster moeten openen om een nieuwe connectie toe te voegen. En klik dan op "Open Form" aan de rechterkant van het venster.
+
+![image](https://github.com/user-attachments/assets/40953648-f646-46e0-860b-e2b5fbb60e3e)
+
+Bij de general settings zou je normaal gezien niets moeten veranderen. Maar kijk toch eens na dat het er zo uit ziet als de foto hier beneden:
+
+![image](https://github.com/user-attachments/assets/40b23eaf-d609-420c-94c1-c0df2bdb659a)
+
+Naast de general settings zou je ook een authentication optie moeten zien. Kies hier voor "Username/Password". En vul je username en password in. Dit zijn dezelfde username en password als in je ```docker run ...``` command.
+
+![image](https://github.com/user-attachments/assets/53e5b21e-bca1-4a8b-9544-5642c67653ee)
+
+Als de connectie gelukt is zou je de connectie ook in je mongoDB menu in VSCode moeten zien staan.
+
+![image](https://github.com/user-attachments/assets/f4ffcc46-5f90-44f1-87b0-a52e8a4558c6)
+
+Nu is het tijd om een database aan te maken. Rechtermuisklik op de "localhost:27017" en kies voor "Add database"
+
+![image](https://github.com/user-attachments/assets/b0971a3c-0bd5-4db4-a9e1-981c233a720e)
+
+Dan opent er een nieuw ```js``` file voor een nieuwe database te maken. Verwijder eerst alles dat in commentaar staat om alles overzichtelijker te houden.
+
+![image](https://github.com/user-attachments/assets/37da38a2-4cd6-4371-a3f4-53ba1bec9257)
+
+Verander de naam van de naam van de database en de collections naar iets naar keuze. Maak daarna een nieuwe collectie aan met:
+```js
+const database = "demo";
+const collectionName = "users ";
+
+// Create a new database.
+use(database);
+
+// Create a new collection.
+const collection = db.getCollection(collectionName);
+```
+
+Maak een array van users (je kan zelf kiezen wat je in je database steekt) en voeg deze toe aan de collectie:
+```js
+const users = [
+  { name: "User 1", email: "user1@example.com" },
+  { name: "User 2", email: "user2@example.com" },
+  { name: "User 3", email: "user3@example.com" },
+  { name: "User 4", email: "user4@example.com" },
+  { name: "User 5", email: "user5@example.com" },
+];
+
+collection.insertMany(users);
+```
+
+Om te controleren dat de users juist zijn toegevoegd aan de collectie kan je het "find" commando gebruiken:
+```js
+collection.find();
+```
+
+Dan zou er een popup moeten verschijnen, klik gewoon op ja, en dan zou je aan de rechterkant een nieuw tabblad moeten zien met de uitkomst van het laatste commando dat je hebt uitgevoerd in je VSCode (in ons geval ```collection.find();```).
+
+![image](https://github.com/user-attachments/assets/a0133fba-83c9-4b9a-97ee-475b8f9d53ac)
+
 
