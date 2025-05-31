@@ -72,4 +72,3 @@ Bij ```Website instellen``` mag je overal kiezen wat je invult. Hieronder staat 
 
 ![image](https://github.com/user-attachments/assets/80b9e7fd-d8fa-45af-9bb7-9218d2641b39)
 
-
