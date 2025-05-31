@@ -64,4 +64,12 @@ Bij de ```Uitgebreide opties``` vul je bij ```Host``` ook opnieuw je databasenaa
 
 ![image](https://github.com/user-attachments/assets/f56607b7-7e12-40f7-b057-e1dde213067d)
 
+Wacht hierna tot Drupal geïnstalleerd is.
+
+![image](https://github.com/user-attachments/assets/70f33178-bc6c-41c9-8d79-6cfa681dc0f8)
+
+Bij ```Website instellen``` mag je overal kiezen wat je invult. Hieronder staat alles wat ik heb ingevuld, je kan dit zonder problemen overnemen.
+
+![image](https://github.com/user-attachments/assets/80b9e7fd-d8fa-45af-9bb7-9218d2641b39)
+
 
