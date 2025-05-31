@@ -1,4 +1,4 @@
-# Docker Cheat Sheet
+# 📑 Docker Cheat Sheet
 
 ```terminal
 docker run -d -p 80:80 docker/getting-started
