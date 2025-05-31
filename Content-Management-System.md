@@ -3,7 +3,7 @@
 ## Wat is een CMS
 
 
+## Drupal
 
-## Gekozen CMS
 
 ## Opstarten CMS met Docker
