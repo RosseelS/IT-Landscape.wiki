@@ -5,7 +5,7 @@
 - :question: [Waarom Docker gebruiken?](#question-waarom-docker-gebruiken)
 - :floppy_disk: [Installatie-instructies](#floppy_disk-installatie-instructies)
 - :school: [Docker 101 & basiscommando's](#school-basiscommandos--docker-101)
-- :page_facing_up: [Dockerfile uitleg](#page_facing_up-dockerfile-uitleg)
+- :page_facing_up: [Dockerfile uitleg](#page_facing_up-dockerfile)
 
 ---
 
