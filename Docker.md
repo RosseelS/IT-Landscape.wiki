@@ -1,11 +1,11 @@
 # :whale2: Docker
 
 ## :clipboard: Inhoud
-- :bookmark_tabs: [Inleiding tot Docker](#inleiding-tot-docker)
-- :question: [Waarom Docker gebruiken?](#waarom-docker-gebruiken)
-- :floppy_disk: [Installatie-instructies](#installatie-instructies)
-- :school: [Docker 101 & basiscommando's](#basiscommando's--docker-101)
-- :page_facing_up: [Dockerfile uitleg](#dockerfile)
+- :bookmark_tabs: [Inleiding tot Docker](#bookmark_tabs-inleiding-tot-docker)
+- :question: [Waarom Docker gebruiken?](#question-waarom-docker-gebruiken)
+- :floppy_disk: [Installatie-instructies](#floppy_disk-installatie-instructies)
+- :school: [Docker 101 & basiscommando's](#school-basiscommandos--docker-101)
+- :page_facing_up: [Dockerfile uitleg](#page_facing_up-dockerfile-uitleg)
 
 ---
 
@@ -94,6 +94,7 @@ We gaan beginnen met een Dockerfile aan te maken. Deze gaat gebruikt worden om c
 ![image](https://github.com/user-attachments/assets/2149508e-6905-4f89-aac1-b0ac6fc4fb1b)
 
 In het Dockerfile bestand zet de volgende code:
+
 ```Dockerfile
 FROM node:18-alpine
 WORKDIR /app
@@ -109,6 +110,7 @@ docker build -t getting-started .
 ```
 
 Om de docker image te openen moet je het volgende commando gebruiken:
+
 ```terminal
 docker run -dp 3000:3000 getting-started
 ```
@@ -126,16 +128,19 @@ Door het vorige commando uitgevoerd te hebben ga je in je Docker Desktop ook een
 Wanneer alles correct werkt kan je naar het volgende deel van de tutorial gaan genaamd **Updating our App**. Hier wordt gevraagd om iets aan de code aan te passen. Wanneer er nog geen TODO items zijn staat er de boodschap ```No items yet! Add one above!```, en men wilt da dit wordt veranderd naar ```You have no todo items yet! Add one above!```. Dit ga je in de code zelf moeten aanpassen.
 
 Ga naar ```src/static/js/app.js``` en verander dit stuk code naar:
+
 ```html
 <p className="text-center">You have no todo items yet! Add one above</p>
 ```
 
 Omdat we iets hebben aangepast in de code gaan we nu ook de Docker Image moeten updaten. Dit kan je opnieuw doen met het commando dat we daarjuist ook al gebruikt hebben om een Docker Image aan te maken:
+
 ```terminal
 docker build -t getting-started .
 ```
 
 Herstart de applicatie opnieuw om de veranderingen te zien in de browers door het volgende commando uit te voeren:
+
 ```terminal
 docker run -dp 3000:3000 getting-started
 ```
@@ -146,11 +151,13 @@ Deze keer moet je normaal gezien een error tegenkomen in de terminal, deze krijg
 
 Door dit probleem op te lossen moeten we onze vorige Docker Container verwijderen. Dit gaan we in een paar stappen moeten doen.
 De eerste stap is om de container te stoppen door middel van het volgend commando:
-``terminal
+
+```terminal
 docker stop [container-id]
 ```
 
 Om het container-id te verkrijgen moet je eerst volgend commando uitvoeren:
+
 ```terminal
 docker ps
 ```
@@ -160,37 +167,47 @@ Zoals je ziet zouden er twee containers moeten staan, gebruik degene met PORTS 0
 ![image](https://github.com/user-attachments/assets/373002da-0519-4fab-8f4e-13744be6490f)
 
 Voer nu 
+
 ```terminal
 docker stop 95674dfd7872
 ``` 
+
 uit met het bijhorende container-id.
 
 > :warning: **Let op:** Het ID van een container is uniek — gebruik dus niet letterlijk `95674dfd7872` maar je eigen ID.
 
 Wanneer je nu terug
+
 ```terminal
 docker ps
 ```
+
 uitvoert zal je normaal gezien nog maar 1 draaiende container zien staan, als dit zo is loopt alles goed. Nu kan de de gesloten container verwijderen met het commando:
+
 ```terminal
 docker rm 95674dfd7872
 ```
+
 gebruik terug de ID uit vorige commando's.
 
 > :warning: **Let op:** Het ID van een container is uniek — gebruik dus niet letterlijk `95674dfd7872` maar je eigen ID.
 
 In het vervolg kan je het commando
+
 ```terminal
 docker rm -f [container-id]
 ```
+
 gebruiken, dit stopt en verwijderd een container in eenzelfde commando. Je kan natuurlijk ook Docker Desktop gebruiken om een container te stoppen en/of verwijderen
 
 ![image](https://github.com/user-attachments/assets/f0f2674d-a00d-4d1d-a7d7-dfef1554793b)
 
 Nu kunnen we
+
 ```terminal
 docker run -dp 3000:3000 getting-started
 ```
+
 nog eens proberen. Refresh ook je browser om te kijken of je aanpassingen zijn gebeurt. 
 
 ![image](https://github.com/user-attachments/assets/d4effc13-345a-410d-bdfb-d1a0d8e904d9)
@@ -211,21 +228,27 @@ Geeft de repo de naam ```getting-started``` en als je wil kan je een kleine besc
 ![image](https://github.com/user-attachments/assets/aea2e892-4a0d-406e-8820-ed3f6f7efbf2)
 
 Aan de rechterkant van je scherm in Docker Repository staat volgend commando
+
 ```terminal
 docker push docker/getting-started
 ```
+
 Je kan dit al eens uitproberen maar dit gaat nog niet werken. Je gaat eerst moeten inloggen in VSCode op je Docker Repo. Je kan dit ook doen via Docker Desktop, maar in deze tutorial gaan we het via commando's doen. 
+
 ```terminal
 docker login -u YOUR-USER-NAME
 ```
 
 Voer daarna het commando
+
 ```terminal
 docker tag getting-started YOUR-USER-NAME/getting-started
 ```
+
 uit om je Docker Image een tag te geven
 
 Daarna kan je het push commando nog eens uitvoeren.
+
 ```terminal
 docker push YOUR-USER-NAME/getting-started
 ```
@@ -239,9 +262,11 @@ Je kan ook zelf checken of andere mensen je code kunnen gebruiken. Ga naar :whal
 ![image](https://github.com/user-attachments/assets/3a856d8e-10f7-43aa-99d8-a6180bc88185)
 
 Voer in de console het volgende commando uit:
+
 ```terminal
 docker run -dp 3000:3000 YOUR-USER-NAME/getting-started
 ```
+
 Wanneer de Image is gepulled en opgestart ga je klik je op de blauwe knop waar ```3000``` staat. Hier zou je dan normaal gezien de TODO app kunnen gebruiken.
 
 ![image](https://github.com/user-attachments/assets/f1d7fe0d-d1ce-4267-b5fc-15fecec7fcc4)
@@ -258,6 +283,7 @@ Nu nog een beetje meer informatie over een Dockerfile. Een Dockerfile is wat we 
 In het kort is een Dockerfile een tekstbestand waarin instructies staan voor het bouwen van een Docker Image. Het bevat alle stappen die nodig zijn om een omgeving te configureren, applicatie te bouwen en de image die nodig is om de applicatie uit te voeren in een container.
 
 Hier kijken we eens naar de Dockerfile dat we hebben gebruikt in de Docker 101 voor de TODO app.
+
 ```Dockerfile
 FROM node:18-alpine
 WORKDIR /app
