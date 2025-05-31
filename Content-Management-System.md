@@ -72,3 +72,6 @@ Bij ```Website instellen``` mag je overal kiezen wat je invult. Hieronder staat 
 
 ![image](https://github.com/user-attachments/assets/80b9e7fd-d8fa-45af-9bb7-9218d2641b39)
 
+Wanneer alles is ingevuld en je op de ```Opslaan en doorgaan``` klikt zou Drupal automatisch moeten openen.
+
+![image](https://github.com/user-attachments/assets/8a8e2722-bfc4-4267-a910-b2754f8680cd)
