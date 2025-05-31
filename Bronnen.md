@@ -10,3 +10,4 @@
 - https://www.youtube.com/watch?v=AScWojY0Pmg
 - https://www.youtube.com/watch?v=Ri1U634eAEs
 - https://www.youtube.com/watch?v=gFjpv-nZO0U&t=433s
+- waarschijnlijk paar bronnen vergeten
