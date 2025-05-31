@@ -75,3 +75,61 @@ Bij ```Website instellen``` mag je overal kiezen wat je invult. Hieronder staat 
 Wanneer alles is ingevuld en je op de ```Opslaan en doorgaan``` klikt zou Drupal automatisch moeten openen.
 
 ![image](https://github.com/user-attachments/assets/8a8e2722-bfc4-4267-a910-b2754f8680cd)
+
+## CV in Drupal
+
+Nu dat we een Drupal website hebben aangemaakt via Docker gaan we een CV website maken. Via deze pagina kunnen mensen dan je CV bekijken voor toekomstige jobs of andere redenen.
+
+Begin met naar ```Beheren``` en ```Structuur``` te gaan.
+
+![image](https://github.com/user-attachments/assets/2535aad0-4bea-4ab4-abed-c878e8b16588)
+
+Ga hier naar ```Inhoudstypen```.
+
+![image](https://github.com/user-attachments/assets/dd412805-9c39-41a5-b4ba-0193d6d0e189)
+
+Ik ga de ```Eenvoudige pagina``` aanpassen waar ik de CV ga zetten, je kan ook zelf een nieuw inhoudstype toevoegen, maar dit duurt langer :). Ga bij de ```Eenvoudige pagina``` en klik dan op ```Velden beheren```.
+
+![image](https://github.com/user-attachments/assets/46be11ac-94b8-4460-ad06-862ff1a3b55e)
+
+Klik hier op ```+ Een nieuw veld aanmaken```.
+
+![image](https://github.com/user-attachments/assets/9c43ec3c-17ef-47ae-bf38-dd938a377e30)
+
+Wanneer je hier bent kies dan voor de optie ```Bestandsupload``` en ga door.
+
+![image](https://github.com/user-attachments/assets/ad0688a3-132d-4ecd-8ec2-8c8e5be4565b)
+
+Bij ```Label``` vul je ```CV``` in en kies voor een ```Bestand``` en ga dan door.
+
+![image](https://github.com/user-attachments/assets/df6aeac3-9f32-473b-80db-596784512adb)
+
+Scroll naar beneden tot je bij ```Toegestane bestandsextensies``` komt en plak hier 
+
+```txt
+pdf doc docx 
+```
+
+En kies dan ook voor een maximale bestandsgrootte van 2MB (de maximum) en klik dan op ```Instellingen opslaan```.
+
+![image](https://github.com/user-attachments/assets/25f22c1c-695e-43c2-8804-54216d29dd34)
+
+Nu is het inhoudstype aangemaakt en kunnen we het gebruiken in de inhoud zelf, ga daarom naar ```Beheren``` en  ```Inhoud```
+
+![image](https://github.com/user-attachments/assets/c609b760-8b35-44b0-a6df-835284197d42)
+
+Klik op de knop met ```+ Inhoud toevoegen``` en kies dan voor ```Eenvoudige pagina``` (dit is de pagina dat we net hebben aangepast, als je een nieuwe pagina had gemaakt zou deze hier ook tussen staan als optie).
+
+![image](https://github.com/user-attachments/assets/879f94a9-fee5-448f-98b7-290561c80f8e)
+
+Vul bij de ```Titel``` en titel naar keuze in, geef ook kleine beschrijving over wat er op deze pagina staat (dit is niet verplicht maar kan wel helpen), en bij ```CV``` en ```Bestand kiezen``` upload je je CV. Klik dan op de knop met ```Opslaan```.
+
+![image](https://github.com/user-attachments/assets/839b5167-94df-4e54-b8e3-dcc28e818493)
+
+![image](https://github.com/user-attachments/assets/bf432fdd-ce8d-4a6c-8bef-a7ef85777316)
+
+Normaal gezien zou je dan je pagina moeten kunnen zien!!!
+
+![image](https://github.com/user-attachments/assets/4cea8385-8990-40de-a2ca-87268a300300)
+
+**Tot hier toe de tutorial over CMS en Drupal**
